@@ -2,7 +2,8 @@
 
 Open-source replacement configuration for the Lattice XP2 gmux on MacBookPro8,2 / 8,3 (820-2915 / 820-2914). It keeps the ayilm1/gMUXBypass iGPU-only bypass and adds a classic Apple gmux LPC I/O interface at `0x700`, allowing Linux `apple_gmux` and macOS `AppleMuxControl` to probe the gmux and control internal-panel backlight brightness.
 
-Status: **hardware-validated on 820-2915 with Linux and macOS Sequoia/OCLP**. Native macOS brightness control works with the current design. macOS Tahoe remains untested.
+Status: **hardware-validated on 820-2915 with Linux and macOS Sequoia/OCLP**. Native macOS brightness control works with the current design. 
+
 Compiled binary: impl1/gmux_xp2_lpc_impl1.jed
 
 ## Implemented registers
