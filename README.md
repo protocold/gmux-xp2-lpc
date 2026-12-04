@@ -4,7 +4,7 @@ Open-source replacement configuration for the Lattice XP2 gmux on MacBookPro8,2 
 
 Status: **hardware-validated on 820-2915 with Linux and macOS Sequoia/OCLP**. Native macOS brightness control works with the current design. 
 
-Compiled binary: impl1/gmux_xp2_lpc_impl1.jed
+**Compiled JEDEC binary**: impl1/gmux_xp2_lpc_impl1.jed
 
 ## Implemented registers
 
