@@ -66,7 +66,7 @@ Interrupt status uses write-clear bits:
 - bit 0: display/DDC/external switch completion
 - bit 2: discrete-power completion
 
-`GMUX_INT` is driven on pin P14. The line is inactive high and asserts low when an enabled interrupt-status bit is present.
+`GMUX_INT` is driven on pin P14. The line is inactive low and asserts high when an enabled interrupt-status bit is present.
 
 ## Hardwired iGPU display state
 
