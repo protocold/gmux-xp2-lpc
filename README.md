@@ -51,7 +51,7 @@ macOS compatibility required more than simply exposing brightness at `0x774`:
 2. Brightness writes are byte-at-a-time LPC writes. The FPGA therefore commits only after all four bytes have been written, independent of byte order.
 3. AppleMuxControl uses display-switch, DDC, external-mux, interrupt, and power-completion registers while attaching its services. These are implemented as protocol shadows even though the physical bypass never changes routing.
 4. Most importantly, a hardwired iGPU-only demux must **not** report the disabled dGPU as active. macOS may issue discrete-switch commands during startup; the FPGA acknowledges them for completion purposes but always reports the internal display as iGPU. If it instead reports `GFX0`, AppleMuxControl publishes `"ActiveGPU" = "GFX0"` and user brightness writes never reach `0x774`. With iGPU state forced, macOS publishes `"ActiveGPU" = "IGPU"` and native brightness control works.
-5. `GMUX_INT` is driven on P14. The line is inactive high and asserts low when an enabled interrupt-status bit is present.
+5. `GMUX_INT` is driven on P14. The line is inactive low and asserts high when an enabled interrupt-status bit is present.
 
 See `docs/MACOS_COMPATIBILITY.md` for the detailed change history and diagnostic evidence.
 
@@ -79,6 +79,21 @@ Before flashing, verify in the Diamond reports that:
 - `GMUX_INT` is locked to P14.
 
 Always back up the existing gmux configuration before flashing and keep a known-good recovery image available.
+
+## Flashing the JEDEC
+
+Use Lattice Diamond Programmer (the standalone programmer or the programmer included with Diamond):
+
+1. Build/export the JEDEC as `impl1/gmux_xp2_lpc_impl1.jed` and confirm the checks above first.
+2. Connect the Lattice programming cable to the board's gmux programming/debug header and power the board as required by your programming setup.
+3. Open Diamond Programmer, detect the cable, and scan the JTAG chain. The expected device is an `LFXP2-5E`.
+4. If your setup supports configuration readback, save the existing device configuration as a backup before making any change. If readback is unavailable or blocked, keep the board's known-good stock `.jed` recovery image available instead.
+5. Select the target XP2 device, choose an erase/program/verify operation, and point it at `impl1/gmux_xp2_lpc_impl1.jed`.
+6. Start programming and do not remove power or disturb the cable until erase, programming, and verification all complete.
+7. Power-cycle the machine, confirm that the internal display and panel power behave normally, then test brightness control.
+8. If verification fails or the display does not work, power off and reprogram the known-good backup image.
+
+The exact menu names vary slightly between Diamond Programmer versions, but the required operation is always erase + program + verify of the `.jed` file.
 
 ## Layout
 

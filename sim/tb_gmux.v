@@ -20,7 +20,7 @@ module tb_gmux;
 
     reg [2:0] ia = 0, ib = 0; reg iclk = 0, bkl_on = 0, panel_pwr = 0;
     wire [2:0] oa, ob; wire oca, ocb, bklt_en, pwr_en, bklt_pwm;
-    wire p3v3, p1v5, p1v0, vcore, eg_rst, ddc_ig, ddc_eg;
+    wire p3v3, p1v5, p1v0, vcore, eg_rst, ddc_ig, ddc_eg, gmux_int;
 
     gmux_lpc_top #(.PWM_MODE(PWM_MODE), .SYNC_WAITS(SYNC_WAITS),
                    .MAX_BRIGHTNESS(MAXB), .BRIGHTNESS_INIT(INITB)) dut (
@@ -30,7 +30,7 @@ module tb_gmux;
         .LCD_BKLT_EN(bklt_en), .LCD_PWR_EN(pwr_en), .LCD_BKLT_PWM(bklt_pwm),
         .P3V3GPU_EN(p3v3), .P1V5FB1V8GPU_R_EN(p1v5), .P1V0GPU_EN(p1v0),
         .GPUVCORE_EN(vcore), .EG_RESET_L(eg_rst),
-        .LVDS_DDC_SEL_IG(ddc_ig), .LVDS_DDC_SEL_EG(ddc_eg),
+        .LVDS_DDC_SEL_IG(ddc_ig), .LVDS_DDC_SEL_EG(ddc_eg), .GMUX_INT(gmux_int),
         .LPC_CLK33M_GMUX(clk), .LPCPLUS_RESET_L(lreset_n), .LPC_FRAME_L(lframe_n),
         .LPC_AD(LAD));
 
@@ -145,8 +145,10 @@ module tb_gmux;
         inb(16'h0740, b); check32("SWITCH_EXTERNAL", b, 8'h02);
         inb(16'h0741, b); check32("GET_EXTERNAL", b, 8'h02);
         inb(16'h0711, b); check32("GET_DISPLAY", b, 8'h00);
+        check32("GMUX_INT idle low", gmux_int, 0);
         outb(16'h0714, 8'hFF); inb(16'h0716, b); check32("INTERRUPT_STATUS", b, 8'h00);
         inb(16'h0714, b); check32("INTERRUPT_ENABLE rw", b, 8'hff);
+        check32("GMUX_INT still low after enable", gmux_int, 0);
 
         // --- unimplemented offsets: 0x00, writes ignored ---
         inb(16'h0700, b); check32("HW_ID byte0", b, 8'h6b);
@@ -160,7 +162,9 @@ module tb_gmux;
         outb(16'h0770, 8'h01); outb(16'h0773, 8'h01); inl(16'h0770, v); check32("max RO", v, MAXB);
         outb(16'h0750, 8'h01); outb(16'h0750, 8'h03); inb(16'h0750, b); check32("power up sequence", b, 3);
         inb(16'h0716, b); check32("power interrupt status", b, 8'h04);
+        check32("GMUX_INT asserted high", gmux_int, 1);
         outb(16'h0716, 8'h04); inb(16'h0716, b); check32("power interrupt clear", b, 0);
+        check32("GMUX_INT deasserted low", gmux_int, 0);
         outb(16'h0750, 8'h01); outb(16'h0750, 8'h00); inb(16'h0750, b); check32("power down sequence", b, 0);
 
         // --- brightness write / readback (outl = 4 byte writes) ---

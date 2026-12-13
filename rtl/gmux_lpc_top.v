@@ -98,7 +98,9 @@ module gmux_lpc_top #(
         .clk(clk), .off(addr[7:0]), .wdata(wdata), .wr_stb(wr_stb), .rdata(rdata),
         .brightness(brightness), .max_brightness(max_brightness), .gmux_int_n(gmux_int_n));
 
-    assign GMUX_INT = gmux_int_n;
+    // PCH GPIO6/TACH2 is pulled down on the board and expects an active-high
+    // interrupt.  gmux_int_n is the internal active-low form; invert it here.
+    assign GMUX_INT = ~gmux_int_n;
 
     wire pwm, pwm_boundary;
     backlight_pwm #(.W(24), .PRESCALE(PWM_PRESCALE)) u_pwm (

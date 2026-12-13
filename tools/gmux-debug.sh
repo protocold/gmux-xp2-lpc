@@ -22,6 +22,8 @@ def rd(a):
 print('gmux debug readout', datetime.datetime.now().isoformat(timespec='seconds'))
 print('max_brightness = %-10s %s' % (rd(0x770), hex(rd(0x770))))
 print('brightness     = %-10s %s' % (rd(0x774), hex(rd(0x774))))
+print('int_enable     = %02x' % rb(0x714))
+print('int_status     = %02x' % rb(0x716))
 print('write_count    =', rd(0x780))
 print('commit_count   =', rd(0x784))
 print('candidate      = %-10s %s' % (rd(0x788), hex(rd(0x788))))
