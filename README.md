@@ -6,6 +6,17 @@ Status: **hardware-validated on 820-2915 with Linux and macOS Sequoia/OCLP**. Na
 
 **Compiled JEDEC binary**: impl1/gmux_xp2_lpc_impl1.jed
 
+## Support my work
+
+If this gmux configuration saves you time or helps with your own MacBook
+hardware experiments, consider buying me a coffee. Your support helps me
+keep experimenting with legacy Apple hardware and sharing the results.
+
+**[Buy me a coffee via PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=hotdealforever%40gmail.com&item_name=Support+gmux-xp2-lpc&currency_code=USD)**
+
+You can also send support directly to my PayPal email:
+`hotdealforever@gmail.com`. Contributions are entirely optional.
+
 ## Implemented registers
 
 Offsets are relative to the gmux LPC base `0x700`.
